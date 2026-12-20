@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #000000;
+  --text-primary: #FFFFFF;
+  --accent: #10b981;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+  border-radius: 0px !important;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Swiper Customizations */
+.swiper-pagination-bullet {
+  @apply w-2 h-2 bg-white opacity-20 rounded-none transition-all duration-300;
+}
+
+.swiper-pagination-bullet-active {
+  @apply opacity-100 bg-accent scale-150;
+}
+
+.custom-pagination {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Custom Animations */
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* React Quill Custom Styles */
+.text-editor-wrapper {
+  @apply mb-4 text-white/80;
+}
+
+.text-editor-wrapper .ql-toolbar.ql-snow {
+  @apply border-none bg-white/[0.03] backdrop-blur-md rounded-t-2xl px-3 py-2 border-b border-white/5;
+}
+
+.text-editor-wrapper .ql-container.ql-snow {
+  @apply border-none text-lg text-white/80 leading-relaxed font-light;
+}
+
+.text-editor-wrapper .ql-editor {
+  @apply min-h-[150px] p-6 focus:outline-none text-white/80;
+}
+
+.text-editor-wrapper .ql-editor h1 {
+  @apply text-5xl font-display font-bold mb-6 mt-4 text-white;
+}
+
+.text-editor-wrapper .ql-editor h2 {
+  @apply text-4xl font-display font-bold mb-5 mt-4 text-white/90;
+}
+
+.text-editor-wrapper .ql-editor h3 {
+  @apply text-3xl font-display font-bold mb-4 mt-4 text-white/80;
+}
+
+.text-editor-wrapper .ql-editor p {
+  @apply mb-6 leading-relaxed opacity-80;
+}
+
+.ql-editor .ql-size-small {
+  font-size: 0.75em;
+}
+
+.ql-editor .ql-size-large {
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+.ql-editor .ql-size-huge {
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.text-editor-wrapper .ql-editor ul, .text-editor-wrapper .ql-editor ol {
+  @apply mb-6 ml-8 space-y-2;
+}
+
+.text-editor-wrapper .ql-editor.ql-blank::before {
+  @apply text-white/10 not-italic left-6 top-6;
+}
+
+.text-editor-wrapper .ql-snow .ql-stroke {
+  stroke: rgba(255, 255, 255, 0.4);
+}
+
+.text-editor-wrapper .ql-snow .ql-fill, .text-editor-wrapper .ql-snow .ql-stroke.ql-fill {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+.text-editor-wrapper .ql-snow .ql-picker {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar button:hover,
+.text-editor-wrapper .ql-snow.ql-toolbar button:focus,
+.text-editor-wrapper .ql-snow.ql-toolbar button.ql-active,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-label:hover,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-label.ql-active,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-item:hover,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-item.ql-selected {
+  @apply text-accent;
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar button:hover .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar button:focus .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke {
+  stroke: var(--accent);
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size {
+  width: 70px;
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item::before {
+  content: '16px';
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before { content: '12px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before { content: '14px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before { content: '18px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="20px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="20px"]::before { content: '20px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before { content: '24px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="30px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="30px"]::before { content: '30px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="36px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="36px"]::before { content: '36px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="48px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="48px"]::before { content: '48px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="64px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="64px"]::before { content: '64px'; }
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-label[data-value="72px"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-size .ql-picker-item[data-value="72px"]::before { content: '72px'; }
+
+/* Header Picker Labels */
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-label::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-item::before {
+  content: 'Normal';
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-label[data-value="1"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-item[data-value="1"]::before {
+  content: 'Title';
+}
+
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.text-editor-wrapper .ql-snow.ql-toolbar .ql-picker.ql-header .ql-picker-item[data-value="2"]::before {
+  content: 'Sub-title';
+}
+
+/* Fix for double toolbar bug in ReactQuill */
+.text-editor-wrapper .ql-toolbar + .ql-toolbar {
+  display: none !important;
+}
+
+.text-editor-wrapper .ql-snow .ql-picker-options {
+  @apply bg-[#0a0a0a] border border-white/10 rounded-xl p-2 shadow-2xl !important;
+}
+
+.text-editor-wrapper .ql-snow .ql-picker-item {
+  @apply text-white/60 py-1.5 px-3 rounded-lg transition-all !important;
+}
+
+.text-editor-wrapper .ql-snow .ql-picker-item:hover {
+  @apply bg-white/5 text-accent !important;
+}
+
+.text-editor-wrapper .ql-snow .ql-picker-item.ql-selected {
+  @apply text-accent bg-accent/10 !important;
+}
+
+/* Video Player Custom Controls */
+input[type="range"].accent-accent {
+  accent-color: var(--accent);
+}
+
+.video-player-range {
+  @apply h-1 bg-white/20 rounded-full appearance-none cursor-pointer overflow-hidden;
+}
+
+.video-player-range::-webkit-slider-thumb {
+  @apply appearance-none w-3 h-3 bg-white rounded-full border-2 border-accent;
+  box-shadow: -400px 0 0 400px var(--accent);
+}
+
+/* Scrollbar Hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Modal Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}

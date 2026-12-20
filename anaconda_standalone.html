@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anaconda Lab | Structural Tectonics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121412;
+            --text-color: #f4f4f0;
+            --accent-form: #5e8b82; /* Sage-teal */
+            --accent-force: #c27a5e; /* Warm bronze */
+            --border-color: rgba(244, 244, 240, 0.2);
+            --font-display: 'Fraunces', serif;
+            --font-body: 'IBM Plex Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Strict Grid & Layout */
+        .site-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            margin: 0 2rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            width: 100%;
+        }
+
+        .border-bottom { border-bottom: 1px solid var(--border-color); }
+        .border-right { border-right: 1px solid var(--border-color); }
+        .border-top { border-top: 1px solid var(--border-color); }
+
+        /* Typography */
+        h1, h2, h3, .massive-text {
+            font-family: var(--font-display);
+            font-weight: 300;
+            text-transform: uppercase;
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-headline {
+            font-size: clamp(4rem, 15vw, 20rem);
+            word-wrap: break-word;
+            padding: 2rem 0;
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .mono-eyebrow, .mono-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 100;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+        }
+
+        .logo {
+            padding: 1rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: flex-end;
+            list-style: none;
+        }
+
+        .nav-links li {
+            border-left: 1px solid var(--border-color);
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            flex-grow: 1;
+        }
+        .view-section.active {
+            display: block;
+        }
+
+        /* Home View */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .philosophy-col {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .philosophy-col p {
+            font-size: 1.25rem;
+            max-width: 80%;
+        }
+
+        .accent-form { color: var(--accent-form); }
+        .accent-force { color: var(--accent-force); }
+
+        /* Process View */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            min-height: 60vh;
+        }
+
+        .process-step {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-number {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Work View */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .case-study {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 40vh;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .case-study:nth-child(odd) {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .case-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tag {
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.75rem;
+        }
+
+        /* Studio View */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .studio-content {
+            padding: 4rem;
+        }
+
+        .studio-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 80%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .stat-item {
+            padding: 4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 8rem;
+            display: block;
+        }
+
+        /* Agent Terminal */
+        .terminal-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 54px); /* Subtract nav height */
+        }
+
+        .chat-header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-form);
+            margin-right: 0.5rem;
+        }
+
+        .chat-log {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            max-width: 60%;
+            padding: 1rem;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .msg-user {
+            align-self: flex-end;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .msg-ai {
+            align-self: flex-start;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+        }
+        
+        #chat-input:focus {
+            outline: none;
+        }
+
+        #chat-submit {
+            background: transparent;
+            border: none;
+            border-left: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0 3rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        #chat-submit:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .loading {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            opacity: 0.5;
+            align-self: flex-start;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-headline { font-size: 12vw; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-step:nth-child(1), .process-step:nth-child(2) { border-bottom: 1px solid var(--border-color); }
+            .process-step:nth-child(odd) { border-right: 1px solid var(--border-color); }
+            .process-step:nth-child(even) { border-right: none; }
+        }
+
+        @media (max-width: 768px) {
+            .site-wrapper { margin: 0 1rem; }
+            .nav-grid { grid-template-columns: 1fr; }
+            .nav-links { flex-wrap: wrap; justify-content: center; border-top: 1px solid var(--border-color); }
+            .nav-links li { border-left: none; border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); flex-grow: 1; text-align: center; }
+            .philosophy-grid, .work-grid, .studio-grid, .process-grid { grid-template-columns: 1fr; }
+            .case-study:nth-child(odd), .process-step { border-right: none; border-bottom: 1px solid var(--border-color); }
+            .philosophy-col { border-bottom: 1px solid var(--border-color); }
+            .philosophy-col:last-child { border-bottom: none; }
+            .stat-item { border-left: none; }
+            .message { max-width: 90%; }
+            .hero-headline { padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-wrapper">
+        <nav class="border-bottom nav-grid">
+            <div class="logo">Anaconda Lab</div>
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-target="view-home">Home</button></li>
+                <li><button class="nav-btn" data-target="view-process">Process</button></li>
+                <li><button class="nav-btn" data-target="view-work">Work</button></li>
+                <li><button class="nav-btn" data-target="view-studio">Studio</button></li>
+                <li><button class="nav-btn" data-target="view-agent">Agent Terminal</button></li>
+            </ul>
+        </nav>
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view-section active">
+            <div class="grid-container border-bottom">
+                <h1 class="hero-headline">STRUCTURAL<br>TECTONICS</h1>
+            </div>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-col border-right">
+                    <span class="mono-eyebrow accent-form">Form Practice</span>
+                    <h2 class="accent-form">Parametric Logic</h2>
+                    <p>We generate architectural topologies through rigorous algorithmic scripting. By defining constraints computationally, we manifest forms that are mathematically optimized, radically efficient, and inherently expressive of their own structural logic. The code dictates the spatial envelope.</p>
+                </div>
+                <div class="philosophy-col">
+                    <span class="mono-eyebrow accent-force">Force Practice</span>
+                    <h2 class="accent-force">Seismic Integrity</h2>
+                    <p>Beauty is irrelevant if it shatters. Our engineering core subjects every parametric model to brutal seismic simulations and finite element analysis. We design for kinetic resistance, ensuring that highly complex geometric structures can withstand lateral loads, base shear, and extreme environmental stress.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS VIEW -->
+        <section id="view-process" class="view-section">
+            <div class="process-grid border-bottom">
+                <div class="process-step border-right">
+                    <span class="step-number">01</span>
+                    <h3 class="step-title">Diagnose</h3>
+                    <p class="mono-label">Contextual & Load Analysis</p>
+                    <p style="margin-top: 2rem;">Interrogating the site topography, seismic zones, and programmatic requirements to establish the absolute physical constraints of the intervention.</p>
+                </div>
+                <div class="process-step border-right">
+                    <span class="step-number">02</span>
+                    <h3 class="step-title">Model</h3>
+                    <p class="mono-label">Algorithmic Generation</p>
+                    <p style="margin-top: 2rem;">Deploying custom scripts to generate geometric iterations. Form-finding through evolutionary solvers to minimize mass while maximizing spatial utility.</p>
+                </div>
+                <div class="process-step border-right">
+                    <span class="step-number">03</span>
+                    <h3 class="step-title">Resolve</h3>
+                    <p class="mono-label">Finite Element Analysis</p>
+                    <p style="margin-top: 2rem;">Subjecting the digital twin to simulated catastrophic events. Iteratively adjusting strut nodes and shell thicknesses until kinetic stability is achieved.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-number">04</span>
+                    <h3 class="step-title">Deliver</h3>
+                    <p class="mono-label">Fabrication Data</p>
+                    <p style="margin-top: 2rem;">Translating the optimized structural mesh into precise G-code and robotic assembly protocols for flawless physical construction.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK VIEW -->
+        <section id="view-work" class="view-section">
+            <div class="work-grid border-bottom">
+                
+                <div class="case-study">
+                    <div>
+                        <span class="mono-eyebrow">Case 01 / Seattle</span>
+                        <h2 class="case-title">Oculus Grid</h2>
+                        <p>A 40-meter free-spanning diagrid canopy designed to flex under extreme wind loads while maintaining rigid torsion limits.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag mono-label">Infrastructure</span>
+                        <span class="tag mono-label">Built</span>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div>
+                        <span class="mono-eyebrow">Case 02 / San Francisco</span>
+                        <h2 class="case-title">Archive Vault</h2>
+                        <p>Subterranean data storage facility engineered with base-isolation technology and a massive topological optimization shell.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag mono-label">Commercial</span>
+                        <span class="tag mono-label">In Progress</span>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div>
+                        <span class="mono-eyebrow">Case 03 / Tokyo</span>
+                        <h2 class="case-title">Kinetic Tower</h2>
+                        <p>A high-rise structure featuring an adaptive exoskeleton that redistributes seismic energy through fluid dampers.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag mono-label">Residential</span>
+                        <span class="tag mono-label">Concept</span>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div>
+                        <span class="mono-eyebrow">Case 04 / Reykjavik</span>
+                        <h2 class="case-title">Thermal Shell</h2>
+                        <p>Geothermal bathhouse utilizing a computational concrete shell designed to withstand significant snow accumulation.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag mono-label">Civic</span>
+                        <span class="tag mono-label">Built</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STUDIO VIEW -->
+        <section id="view-studio" class="view-section">
+            <div class="studio-grid border-bottom">
+                <div class="studio-content border-right">
+                    <span class="mono-eyebrow" style="display:block; margin-bottom: 2rem;">Our Ethos</span>
+                    <p>Anaconda Lab operates at the ruthless intersection of computation and physics.</p>
+                    <p>We believe that true architectural beauty is born not from subjective styling, but from the rigorous mathematical resolution of environmental forces. We strip away the unnecessary until only the purely structural remains.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item border-bottom">
+                        <span class="mono-eyebrow">Experience</span>
+                        <span class="stat-number massive-text">12 Years</span>
+                    </div>
+                    <div class="stat-item border-bottom">
+                        <span class="mono-eyebrow">Scale</span>
+                        <span class="stat-number massive-text">45 Engineers</span>
+                    </div>
+                    <div class="stat-item" style="border-bottom:none;">
+                        <span class="mono-eyebrow">Optimization</span>
+                        <span class="stat-number massive-text">99.9%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGENT TERMINAL VIEW -->
+        <section id="view-agent" class="view-section">
+            <div class="terminal-container">
+                <div class="chat-header border-bottom">
+                    <span class="mono-eyebrow"><span class="status-dot"></span>Anaconda Logic Core [Online]</span>
+                    <span class="mono-eyebrow">System v2.5</span>
+                </div>
+                
+                <div class="chat-log" id="chat-log">
+                    <div class="message msg-ai">
+                        Initialize structural query. Awaiting input parameters.
+                    </div>
+                    <!-- Messages will be injected here -->
+                    <div class="loading" id="chat-loading">Computing vectors...</div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Enter query..." autocomplete="off">
+                    <button id="chat-submit">Transmit</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const views = document.querySelectorAll('.view-section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                navBtns.forEach(b => b.classList.remove('active'));
+                views.forEach(v => v.classList.remove('active'));
+
+                // Add active class to clicked
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // AI Chat Logic
+        const apiKey = ""; // Leave API key variable empty as requested
+        
+        const chatLog = document.getElementById('chat-log');
+        const chatInput = document.getElementById('chat-input');
+        const chatSubmit = document.getElementById('chat-submit');
+        const loadingState = document.getElementById('chat-loading');
+
+        const systemInstruction = "You are the Anaconda Logic Core, a highly technical, unfeeling architectural AI assistant obsessed with structural engineering, Form vs Force, and parametric design. Keep responses under 3 sentences using professional engineering terminology.";
+
+        // Chat history state for the API
+        let conversationHistory = [];
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message');
+            msgDiv.classList.add(sender === 'user' ? 'msg-user' : 'msg-ai');
+            msgDiv.textContent = text;
+            
+            // Insert before the loading state
+            chatLog.insertBefore(msgDiv, loadingState);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        async function handleChatSubmit() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Display user message
+            appendMessage(text, 'user');
+            chatInput.value = '';
+            
+            // Update history
+            conversationHistory.push({ role: "user", parts: [{ text: text }] });
+
+            if (!apiKey) {
+                loadingState.style.display = 'block';
+                setTimeout(() => {
+                    loadingState.style.display = 'none';
+                    appendMessage("ERROR: API Key is missing. Connect API to instantiate Logic Core.", 'ai');
+                }, 1000);
+                return;
+            }
+
+            loadingState.style.display = 'block';
+            chatLog.scrollTop = chatLog.scrollHeight;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+                const payload = {
+                    system_instruction: {
+                        parts: [{ text: systemInstruction }]
+                    },
+                    contents: conversationHistory
+                };
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const aiText = data.candidates[0].content.parts[0].text;
+                
+                // Update history
+                conversationHistory.push({ role: "model", parts: [{ text: aiText }] });
+                
+                loadingState.style.display = 'none';
+                appendMessage(aiText, 'ai');
+
+            } catch (error) {
+                loadingState.style.display = 'none';
+                console.error("Fetch Error:", error);
+                appendMessage("CRITICAL ERROR: Connection to Logic Core severed.", 'ai');
+            }
+        }
+
+        chatSubmit.addEventListener('click', handleChatSubmit);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChatSubmit();
+        });
+    </script>
+</body>
+</html>
